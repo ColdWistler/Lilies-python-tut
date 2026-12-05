@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>i. Constants — a first look at Python</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        .frame-stage {
+            background:
+                linear-gradient(90deg, rgba(95,122,78,.07) 1px, transparent 1px) 0 0 / 24px 24px,
+                linear-gradient(rgba(95,122,78,.07) 1px, transparent 1px) 0 0 / 24px 24px,
+                #fffdf6;
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .frame-rect {
+            border: 2px solid var(--crimson);
+            background: rgba(168, 50, 79, 0.05);
+            position: relative;
+            transition: width .35s cubic-bezier(.22,.61,.36,1), height .35s cubic-bezier(.22,.61,.36,1);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .frame-rect .dims {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6875rem;
+            color: var(--crimson);
+            background: var(--paper);
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            padding: 2px 8px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+        }
+
+        .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    </style>
+</head>
+<body>
+
+    <div class="vine"><div class="vine-fill" style="width: 12.5%"></div></div>
+
+    <header class="topnav">
+        <a class="home" href="index.html">✿ a first look at Python</a>
+        <span class="plate-no">plate i of viii</span>
+    </header>
+
+    <main class="sheet">
+        <div class="plate">step one — constants</div>
+
+        <h1>The facts of the <span class="latin">world</span></h1>
+
+        <p>
+            Before a program draws anything, it decides a few things that will not change:
+            how big the canvas is, how fast time moves. In Python these facts are called
+            <strong>constants</strong>, and they're written in capital letters like a
+            declaration:
+        </p>
+
+        <div class="listing"><span class="cmt"># size of the canvas, in pixels</span>
+<span class="kw">WIDTH</span>  = <span class="num">1080</span>
+<span class="kw">HEIGHT</span> = <span class="num">1920</span></div>
+
+        <p>
+            Read it aloud like a sentence: <em>"The width is 1080, and that is that."</em>
+            The capital letters are a flag planted by the programmer — <em>don't change
+            this later</em>. The lily animation opens with nine such declarations before it
+            draws a single petal.
+        </p>
+
+        <div class="demo">
+            <h2 class="demo-title">The frame <span class="try">try it</span></h2>
+            <p class="demo-hint">
+                A constant decides the shape of everything else. Type new numbers —
+                or press a preset — and watch the frame redraw itself around them.
+            </p>
+
+            <div class="controls-row">
+                <label>WIDTH
+                    <input type="number" id="wInput" value="1080" min="16" max="3840" step="1">
+                </label>
+                <label>HEIGHT
+                    <input type="number" id="hInput" value="1920" min="16" max="3840" step="1">
+                </label>
+            </div>
+
+            <div class="frame-stage">
+                <div class="frame-rect" id="frameRect"><span class="dims" id="frameDims">1080 × 1920</span></div>
+            </div>
+
+            <div class="presets">
+                <button class="chip" data-w="1080" data-h="1920">the reel · 1080 × 1920</button>
+                <button class="chip" data-w="1920" data-h="1080">the film · 1920 × 1080</button>
+                <button class="chip" data-w="800" data-h="800">the square · 800 × 800</button>
+                <button class="chip" data-w="120" data-h="900">the tower · 120 × 900</button>
+            </div>
+
+            <div class="readout" id="frameReadout"></div>
+        </div>
+
+        <p>
+            Notice what the presets do: change the numbers and the whole picture
+            re-frames. Every later decision — where a petal lands, where the light
+            falls — is measured against these two values. That's the power of a
+            constant: one honest fact, used everywhere.
+        </p>
+
+        <div class="aside">
+            The same file declares <code>FPS = 30</code> and <code>DURATION = 13.0</code> —
+            the other fixed facts of this world. You'll meet them on the next page.
+        </div>
+
+        <div class="task">
+            <div class="task-label">Your task</div>
+            <p>
+                In <code>Part_1_Python_Fundamentals.py</code>, find the two lines that
+                begin <code>WIDTH</code> and <code>HEIGHT</code>. You've seen what they
+                mean now — they hold the frame.
+            </p>
+        </div>
+    </main>
+
+    <footer class="pagenav">
+        <a class="quiet" href="index.html">← The map</a>
+        <a class="next" href="variables.html">Next: variables →</a>
+    </footer>
+
+    <script>
+        /**
+         * The frame demo: constants declared, the world adjusts.
+         */
+        const wInput = document.getElementById('wInput');
+        const hInput = document.getElementById('hInput');
+        const rect = document.getElementById('frameRect');
+        const dims = document.getElementById('frameDims');
+        const readout = document.getElementById('frameReadout');
+
+        // Fit a W×H rectangle inside the 240px stage, with margin.
+        const STAGE = 240, PAD = 34, MAX = STAGE - PAD * 2;
+
+        function drawFrame() {
+            const w = Math.max(16, Math.min(3840, parseInt(wInput.value) || 16));
+            const h = Math.max(16, Math.min(3840, parseInt(hInput.value) || 16));
+
+            const scale = Math.min(MAX / w, MAX / h);
+            const pw = Math.round(w * scale);
+            const ph = Math.round(h * scale);
+
+            rect.style.width = pw + 'px';
+            rect.style.height = ph + 'px';
+            dims.textContent = `${w} × ${h}`;
+
+            const orientation = w > h ? 'landscape' : w < h ? 'portrait' : 'square';
+            readout.innerHTML =
+                `WIDTH = ${w}   HEIGHT = ${h}\n` +
+                `→ the canvas is ${orientation}, drawn here at ${pw}×${ph} to fit the stage.\n` +
+                (w / h > 0.7 && w / h < 1.3
+                    ? `<span class="ok">✓ nearly square — the reel and the film both live on this page.</span>`
+                    : `<span class="ok">✓ a tall frame, like the vertical video this project exports.</span>`);
+        }
+
+        wInput.addEventListener('input', drawFrame);
+        hInput.addEventListener('input', drawFrame);
+
+        document.querySelectorAll('.presets .chip').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.presets .chip').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                wInput.value = btn.dataset.w;
+                hInput.value = btn.dataset.h;
+                drawFrame();
+            });
+        });
+
+        document.querySelector('.presets .chip').classList.add('active');
+        drawFrame();
+    </script>
+</body>
+</html>

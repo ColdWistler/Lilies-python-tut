@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iv. Lists — a first look at Python</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        /* The specimen row */
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            min-height: 56px;
+            align-items: center;
+            padding: 12px;
+            background: #fffdf6;
+            border: 1px dashed var(--rule);
+            border-radius: 6px;
+        }
+
+        .row .empty-note {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            color: var(--slate);
+            font-size: 0.9375rem;
+            padding-left: 6px;
+        }
+
+        .spec {
+            background: var(--pulp);
+            border: 1px solid var(--rule);
+            border-radius: 4px;
+            padding: 6px 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--body-ink);
+            cursor: pointer;
+            position: relative;
+            transition: transform .15s, border-color .15s;
+        }
+
+        .spec:hover { border-color: var(--crimson); transform: translateY(-2px); }
+        .spec::after {
+            content: "×";
+            position: absolute;
+            top: -7px; right: -5px;
+            width: 14px; height: 14px;
+            background: var(--crimson);
+            color: var(--paper);
+            border-radius: 50%;
+            font-size: 0.625rem;
+            line-height: 14px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity .15s;
+        }
+        .spec:hover::after { opacity: 1; }
+
+        /* Colour mixing */
+        .mixer { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+
+        .swatch {
+            width: 92px; height: 92px;
+            border-radius: 50%;
+            border: 1px solid var(--rule);
+            box-shadow: inset 0 0 0 4px rgba(255,255,255,.6);
+            transition: background .1s linear;
+        }
+
+        .sliders { flex: 1; min-width: 200px; }
+        .slider-line { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+        .slider-line .ch { font-family: 'JetBrains Mono', monospace; font-size: 0.8125rem; width: 46px; color: var(--body-ink); }
+        .slider-line input { flex: 1; }
+        .slider-line .val { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--slate); width: 34px; text-align: right; }
+    </style>
+</head>
+<body>
+
+    <div class="vine"><div class="vine-fill" style="width: 50%"></div></div>
+
+    <header class="topnav">
+        <a class="home" href="index.html">✿ a first look at Python</a>
+        <span class="plate-no">plate iv of viii</span>
+    </header>
+
+    <main class="sheet">
+        <div class="plate">step four — lists</div>
+
+        <h1>Values travelling <span class="latin">together</span></h1>
+
+        <p>
+            A <strong>list</strong> holds several values side by side inside square
+            brackets — like a row of specimen tags pinned along one edge:
+        </p>
+
+        <div class="listing">colors = [<span class="num">1.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span>]   <span class="cmt"># a colour, as three numbers</span>
+steps  = [<span class="num">0</span>, <span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]       <span class="cmt"># a countdown</span></div>
+
+        <p>
+            The first list is a colour: some red, no green, no blue. Two stays two stays
+            easy when the values move as one — and this animation needs groups everywhere:
+            coordinates in space, colours, timings, whole bouquets of flower parts.
+        </p>
+
+        <div class="demo">
+            <h2 class="demo-title">The row <span class="try">try it</span></h2>
+            <p class="demo-hint">
+                Press a tag onto the sheet, then hover one to take it off. Watch the
+                numbers in the margin — they always say where each item sits.
+            </p>
+
+            <div class="row" id="specRow"><span class="empty-note" id="emptyNote">the sheet is empty — press a tag</span></div>
+
+            <div class="controls-row">
+                <button class="run-btn" id="pressBtn">Press a tag</button>
+                <button class="chip" id="clearBtn">clear the sheet</button>
+            </div>
+
+            <div class="readout" id="rowReadout"></div>
+        </div>
+
+        <div class="demo">
+            <h2 class="demo-title">The colour list <span class="try">try it</span></h2>
+            <p class="demo-hint">
+                Three numbers between brackets, and the screen grows a colour. Move a
+                slider — the list rewrites itself — and the swatch obeys.
+            </p>
+
+            <div class="mixer">
+                <div class="swatch" id="swatch"></div>
+                <div class="sliders">
+                    <div class="slider-line">
+                        <span class="ch">red</span>
+                        <input type="range" id="rSl" min="0" max="1" step="0.02" value="0.66">
+                        <span class="val" id="rVal">0.66</span>
+                    </div>
+                    <div class="slider-line">
+                        <span class="ch">green</span>
+                        <input type="range" id="gSl" min="0" max="1" step="0.02" value="0.20">
+                        <span class="val" id="gVal">0.20</span>
+                    </div>
+                    <div class="slider-line">
+                        <span class="ch">blue</span>
+                        <input type="range" id="bSl" min="0" max="1" step="0.02" value="0.31">
+                        <span class="val" id="bVal">0.31</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="readout" id="mixReadout"></div>
+        </div>
+
+        <p>
+            That crimson is the stargazer's heart, and the code that paints it is only
+            <code>[0.66, 0.20, 0.31]</code>. Three numbers in a list — and a flower
+            has a colour.
+        </p>
+
+        <div class="aside">
+            The script keeps one enormous list like this: every petal, stem and leaf of
+            the bouquet, appended one by one, then drawn back-to-front later.
+        </div>
+
+        <div class="task">
+            <div class="task-label">Your task</div>
+            <p>
+                In <code>Part_1_Python_Fundamentals.py</code>, find a set of square
+                brackets <code>[ ]</code>. Look at <code>parts</code> or
+                <code>elements</code> in <code>generate_lily_animation.py</code> if you
+                want to see the bouquet's own list growing.
+            </p>
+        </div>
+    </main>
+
+    <footer class="pagenav">
+        <a class="quiet" href="strings.html">← Strings</a>
+        <a class="next" href="functions.html">Next: functions →</a>
+    </footer>
+
+    <script>
+        /**
+         * The row demo: append, remove, and always renumber.
+         */
+        const row = document.getElementById('specRow');
+        const emptyNote = document.getElementById('emptyNote');
+        const rowReadout = document.getElementById('rowReadout');
+        let tags = [];
+
+        function renderRow() {
+            row.querySelectorAll('.spec').forEach(el => el.remove());
+
+            tags.forEach((t, i) => {
+                const el = document.createElement('span');
+                el.className = 'spec';
+                el.textContent = `${i}: "${t}"`;
+                el.title = 'click to remove';
+                el.addEventListener('click', () => {
+                    tags.splice(i, 1);
+                    renderRow();
+                });
+                row.appendChild(el);
+            });
+
+            emptyNote.style.display = tags.length ? 'none' : 'inline';
+
+            const display = tags.length ? `[${tags.map(t => `"${t}"`).join(', ')}]` : '[]';
+            rowReadout.innerHTML =
+                `tags     = ${display}\n` +
+                `len      = ${tags.length}\n` +
+                `tags[0]  = ${tags.length ? '"' + tags[0] + '"' : '— nothing at position 0 yet'}\n` +
+                (tags.length
+                    ? `<span class="ok">✓ a list grows at the end, and everything after shifts when one is pulled.</span>`
+                    : `<span class="ok">✓ press a tag — the list awakens.</span>`);
+        }
+
+        const pressWords = ['petal', 'stamen', 'sepal', 'stem', 'anther', 'leaf', 'bud'];
+        let pressIdx = 0;
+
+        document.getElementById('pressBtn').addEventListener('click', () => {
+            tags.push(pressWords[pressIdx % pressWords.length]);
+            pressIdx++;
+            renderRow();
+        });
+
+        document.getElementById('clearBtn').addEventListener('click', () => { tags = []; renderRow(); });
+
+        /**
+         * The colour demo: three sliders, one [r, g, b] list.
+         */
+        const rSl = document.getElementById('rSl'), gSl = document.getElementById('gSl'), bSl = document.getElementById('bSl');
+        const rVal = document.getElementById('rVal'), gVal = document.getElementById('gVal'), bVal = document.getElementById('bVal');
+        const swatch = document.getElementById('swatch');
+        const mixReadout = document.getElementById('mixReadout');
+
+        function renderMix() {
+            const r = parseFloat(rSl.value), g = parseFloat(gSl.value), b = parseFloat(bSl.value);
+            rVal.textContent = r.toFixed(2);
+            gVal.textContent = g.toFixed(2);
+            bVal.textContent = b.toFixed(2);
+            swatch.style.background = `rgb(${Math.round(r*255)}, ${Math.round(g*255)}, ${Math.round(b*255)})`;
+            mixReadout.innerHTML =
+                `color = [${r.toFixed(2)}, ${g.toFixed(2)}, ${b.toFixed(2)}]\n` +
+                `→ three numbers, one list, one colour on the page.`;
+        }
+
+        [rSl, gSl, bSl].forEach(s => s.addEventListener('input', renderMix));
+
+        renderRow();
+        renderMix();
+    </script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ii. Variables — a first look at Python</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        .track-wrap {
+            background: #fffdf6;
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            padding: 28px 20px 20px;
+            position: relative;
+        }
+
+        .track {
+            position: relative;
+            height: 46px;
+            background: var(--pulp);
+            border: 1px dashed var(--rule);
+            border-radius: 23px;
+            overflow: hidden;
+        }
+
+        .track .filament {
+            position: absolute;
+            top: 0; bottom: 0; left: 0;
+            width: 3px;
+            background: var(--crimson);
+            transition: left 0s linear;
+        }
+
+        .track .bloom-dot {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .track .marks {
+            position: absolute;
+            left: 0; right: 0; bottom: -20px;
+            display: flex;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.625rem;
+            color: var(--slate);
+        }
+
+        .pace-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .pace-cell {
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            padding: 12px 14px;
+            background: var(--paper);
+        }
+
+        .pace-cell .k {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.9375rem;
+            color: var(--slate);
+            margin-bottom: 2px;
+        }
+
+        .pace-cell .v {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            color: var(--ink);
+        }
+
+        @media (max-width: 420px) { .pace-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div class="vine"><div class="vine-fill" style="width: 25%"></div></div>
+
+    <header class="topnav">
+        <a class="home" href="index.html">✿ a first look at Python</a>
+        <span class="plate-no">plate ii of viii</span>
+    </header>
+
+    <main class="sheet">
+        <div class="plate">step two — variables</div>
+
+        <h1>Labelled <span class="latin">jars</span></h1>
+
+        <p>
+            If a constant is a fact, a <strong>variable</strong> is a jar with a label.
+            The label stays; what you pour in can change — and the program behaves
+            differently because of it.
+        </p>
+
+        <div class="listing"><span class="kw">FPS</span> = <span class="num">30</span>        <span class="cmt"># pictures shown each second</span>
+<span class="kw">DURATION</span> = <span class="num">13.0</span> <span class="cmt"># seconds from bud to bloom</span></div>
+
+        <p>
+            <code>FPS</code> means <em>frames per second</em> — how many still pictures
+            flash past each second. Enough of them, close enough together, and your eye
+            reads motion instead of pictures.
+        </p>
+
+        <div class="demo">
+            <h2 class="demo-title">The pace <span class="try">try it</span></h2>
+            <p class="demo-hint">
+                Change the two jars, then run the walk across the stage. The speed you feel
+                is the variable working — nothing in the code changed except the contents
+                of the jars.
+            </p>
+
+            <div class="controls-row">
+                <label>FPS
+                    <select id="fpsSel">
+                        <option value="6">6 — jerky</option>
+                        <option value="12">12 — quaint</option>
+                        <option value="24" selected>24 — cinematic</option>
+                        <option value="30">30 — the reel</option>
+                        <option value="60">60 — smooth</option>
+                    </select>
+                </label>
+                <label>DURATION
+                    <input type="range" id="durRange" min="2" max="20" step="0.5" value="8">
+                    <span id="durOut" style="font-family:'JetBrains Mono',monospace;font-size:.8125rem;">8.0s</span>
+                </label>
+                <button class="run-btn" id="walkBtn">Walk the track</button>
+            </div>
+
+            <div class="track-wrap">
+                <div class="track">
+                    <div class="filament" id="filament"></div>
+                    <div class="bloom-dot" id="bloomDot">✿</div>
+                    <div class="marks"><span>t = 0.0</span><span id="midMark">t = 4.0</span><span id="endMark">t = 8.0</span></div>
+                </div>
+            </div>
+
+            <div class="pace-grid">
+                <div class="pace-cell"><div class="k">frames the walk needs</div><div class="v" id="framesOut">—</div></div>
+                <div class="pace-cell"><div class="k">frames drawn so far</div><div class="v" id="countOut">—</div></div>
+            </div>
+
+            <div class="readout" id="paceReadout"></div>
+        </div>
+
+        <p>
+            This is the difference between constants and variables in one page: a constant
+            told the canvas its shape, and it stayed put. You poured new contents into
+            <code>FPS</code> and <code>DURATION</code> and the animation's whole tempo
+            changed with it.
+        </p>
+
+        <div class="aside">
+            In the real script, the camera, the light, and every bud on the stem are all
+            timed with these two jars. Change the duration, and the whole film breathes
+            slower — no other line rewritten.
+        </div>
+
+        <div class="task">
+            <div class="task-label">Your task</div>
+            <p>
+                In <code>Part_1_Python_Fundamentals.py</code>, find the line that begins
+                <code>FPS</code>. Then change nothing — just notice that the number inside
+                it is the jar you just emptied and refilled.
+            </p>
+        </div>
+    </main>
+
+    <footer class="pagenav">
+        <a class="quiet" href="constants.html">← Constants</a>
+        <a class="next" href="strings.html">Next: strings →</a>
+    </footer>
+
+    <script>
+        /**
+         * The pace demo: a walk across a stage, drawn at the chosen FPS.
+         * The dot advances once per frame — so low FPS looks choppy and
+         * high FPS looks smooth, which is exactly the idea.
+         */
+        const fpsSel = document.getElementById('fpsSel');
+        const durRange = document.getElementById('durRange');
+        const durOut = document.getElementById('durOut');
+        const dot = document.getElementById('bloomDot');
+        const filament = document.getElementById('filament');
+        const framesOut = document.getElementById('framesOut');
+        const countOut = document.getElementById('countOut');
+        const readout = document.getElementById('paceReadout');
+        const walkBtn = document.getElementById('walkBtn');
+        const track = document.querySelector('.track');
+
+        let timer = null;
+
+        function currentFPS() { return parseInt(fpsSel.value, 10); }
+        function currentDuration() { return parseFloat(durRange.value); }
+
+        function refreshLabels() {
+            const d = currentDuration();
+            durOut.textContent = d.toFixed(1) + 's';
+            document.getElementById('midMark').textContent = `t = ${(d / 2).toFixed(1)}`;
+            document.getElementById('endMark').textContent = `t = ${d.toFixed(1)}`;
+            framesOut.textContent = `${(currentFPS() * d).toFixed(0)} frames (FPS × DURATION)`;
+            readout.innerHTML =
+                `FPS = ${currentFPS()}   DURATION = ${d.toFixed(1)}\n` +
+                `→ the walk needs ${(currentFPS() * d).toFixed(0)} still pictures.\n` +
+                `<span class="ok">✓ fewer frames = choppier walk; more frames = smoother one.</span>`;
+        }
+
+        function walk() {
+            if (timer) { clearInterval(timer); timer = null; }
+
+            const fps = currentFPS();
+            const duration = currentDuration();
+            const totalFrames = Math.round(fps * duration);
+            const frameMs = 1000 / fps;
+            const trackW = track.clientWidth;
+            let frame = 0;
+
+            walkBtn.disabled = true;
+            walkBtn.textContent = 'Walking…';
+            dot.style.left = '0%';
+            filament.style.left = '0px';
+            countOut.textContent = '0 / ' + totalFrames;
+
+            timer = setInterval(() => {
+                frame++;
+                const p = frame / totalFrames;
+                dot.style.left = (p * 100) + '%';
+                filament.style.left = (p * trackW) + 'px';
+                countOut.textContent = `${frame} / ${totalFrames}`;
+
+                if (frame >= totalFrames) {
+                    clearInterval(timer); timer = null;
+                    walkBtn.disabled = false;
+                    walkBtn.textContent = 'Walk again';
+                }
+            }, frameMs);
+        }
+
+        fpsSel.addEventListener('change', refreshLabels);
+        durRange.addEventListener('input', refreshLabels);
+        walkBtn.addEventListener('click', walk);
+
+        refreshLabels();
+        window.addEventListener('resize', () => { filament.style.transition = 'none'; });
+    </script>
+</body>
+</html>

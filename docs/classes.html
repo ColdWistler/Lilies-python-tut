@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vi. Classes — a first look at Python</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        /* The blueprint */
+        .blueprint {
+            background: #fffdf6;
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            padding: 18px 20px;
+            position: relative;
+        }
+
+        .blueprint::before {
+            content: "the blueprint";
+            position: absolute;
+            top: -10px; left: 14px;
+            background: var(--paper);
+            padding: 0 8px;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.9375rem;
+            color: var(--slate);
+        }
+
+        .blueprint .fields {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8125rem;
+            line-height: 2;
+            color: var(--body-ink);
+        }
+
+        .blueprint .fields .slot {
+            display: inline-block;
+            min-width: 88px;
+            border-bottom: 1px dashed var(--rule);
+            color: var(--crimson);
+            text-align: center;
+        }
+
+        /* The instances shelf */
+        .shelf {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 18px;
+            min-height: 130px;
+        }
+
+        .instance {
+            background: var(--pulp);
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            padding: 12px;
+            width: 128px;
+            text-align: center;
+            animation: pinIn .4s cubic-bezier(.22,.61,.36,1);
+        }
+
+        @keyframes pinIn {
+            from { opacity: 0; transform: translateY(10px) rotate(-2deg); }
+            to   { opacity: 1; transform: translateY(0) rotate(0); }
+        }
+
+        .instance .obj-svg { width: 74px; margin: 0 auto 8px; }
+
+        .instance .obj-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+
+        .instance .obj-data {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.625rem;
+            line-height: 1.7;
+            color: var(--slate);
+            text-align: left;
+            border-top: 1px dashed var(--rule);
+            padding-top: 6px;
+        }
+
+        .instance .obj-data b { color: var(--crimson); font-weight: 500; }
+    </style>
+</head>
+<body>
+
+    <div class="vine"><div class="vine-fill" style="width: 75%"></div></div>
+
+    <header class="topnav">
+        <a class="home" href="index.html">✿ a first look at Python</a>
+        <span class="plate-no">plate vi of viii</span>
+    </header>
+
+    <main class="sheet">
+        <div class="plate">step six — classes</div>
+
+        <h1>One blueprint, many <span class="latin">objects</span></h1>
+
+        <p>
+            A <strong>class</strong> gathers related facts, and the tools that work on
+            them, under one name. Think of it as a blueprint hung on the workshop wall:
+        </p>
+
+        <div class="listing"><span class="kw">class</span> BotanicalElement:
+    <span class="cmt"># every part of the flower needs: a shape, a colour, a place, a time</span>
+    P = <span class="slot" style="font-family:inherit">…shape…</span>
+    C = <span class="slot" style="font-family:inherit">…colour…</span>
+    t = <span class="slot" style="font-family:inherit">…when…</span></div>
+
+        <p>
+            The blueprint above describes <em>any part of the lily</em>. The script's
+            author wrote this class once — and from it built every stem, every petal,
+            every leaf of the bouquet.
+        </p>
+
+        <div class="demo">
+            <h2 class="demo-title">The workshop <span class="try">try it</span></h2>
+            <p class="demo-hint">
+                Press the blueprint onto a new object. Each one is built from the same
+                plan — yet carries its own numbers, and looks its own way.
+            </p>
+
+            <div class="blueprint">
+                <div class="fields">
+                    kind&nbsp;&nbsp;= <span class="slot">?</span>&nbsp;&nbsp;<span style="color:#9a8f7c">one of: petal / stem / leaf / bud</span><br>
+                    scale = <span class="slot">?</span>&nbsp;&nbsp;<span style="color:#9a8f7c">how big</span><br>
+                    color = <span class="slot">?</span>&nbsp;&nbsp;<span style="color:#9a8f7c">stargazer / soft_rose / blush_ivory</span>
+                </div>
+            </div>
+
+            <div class="controls-row">
+                <button class="run-btn" id="makeBtn">Build an object</button>
+                <button class="chip" id="shelfClear">clear the shelf</button>
+            </div>
+
+            <div class="shelf" id="shelf"></div>
+
+            <div class="readout" id="shelfReadout"></div>
+        </div>
+
+        <p>
+            Look along the row you've built. Every object shares the same shape of mind —
+            the same blueprint — but no two hold the same numbers. That move, describing
+            a thing once and letting the code make a garden of them, is how a big program
+            stays small.
+        </p>
+
+        <div class="aside">
+            In the real script there is exactly one <code>class BotanicalElement</code>
+            — and a list holding sixty of its objects: three flowers' worth of petals,
+            stamens, pistils, buds.
+        </div>
+
+        <div class="task">
+            <div class="task-label">Your task</div>
+            <p>
+                In <code>generate_lily_animation.py</code>, find the line beginning
+                <code>class BotanicalElement</code>. Then scan for the word
+                <code>elements.append(</code> — that is a new object being built from
+                the blueprint and added to the bouquet.
+            </p>
+        </div>
+    </main>
+
+    <footer class="pagenav">
+        <a class="quiet" href="functions.html">← Functions</a>
+        <a class="next" href="practice.html">Next: run it →</a>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+        /**
+         * The workshop: one blueprint, many objects with their own data.
+         */
+        const shelf = document.getElementById('shelf');
+        const readout = document.getElementById('shelfReadout');
+        const kinds = ['petal', 'petal', 'petal', 'stem', 'leaf', 'bud'];
+        const colors = {
+            stargazer:   { fill: '#c2445e', tip: '#f6e3ea', label: 'stargazer' },
+            soft_rose:  { fill: '#d4738f', tip: '#f9ebef', label: 'soft rose' },
+            blush_ivory:{ fill: '#dc9bb0', tip: '#fbf8f1', label: 'blush ivory' }
+        };
+        const colorNames = Object.keys(colors);
+        let objects = [];
+        let n = 0;
+
+        function buildSVG(kind, palette, scale) {
+            const cy = 52;
+            if (kind === 'petal') {
+                let petals = '';
+                for (let i = 0; i < 6; i++) {
+                    petals += `<g transform="rotate(${(360 / 6) * i} 60 ${cy})">
+                        <path d="${petalPath(10 * scale, 24 * scale)}" transform="translate(60 ${cy})"
+                              fill="${i >= 3 ? palette.tip : palette.fill}" stroke="#a8324f" stroke-opacity=".25" stroke-width=".6"/>
+                    </g>`;
+                }
+                return `<svg viewBox="0 0 120 120"><circle cx="60" cy="${cy}" r="3" fill="#5f7a4e"/>${petals}</svg>`;
+            }
+            if (kind === 'stem') {
+                return `<svg viewBox="0 0 120 120">
+                    <path d="M60 100 C 56 76, 64 60, 60 34" stroke="#6d7f52" stroke-width="${(3 * scale).toFixed(1)}" fill="none" stroke-linecap="round"/>
+                </svg>`;
+            }
+            if (kind === 'leaf') {
+                return `<svg viewBox="0 0 120 120">
+                    <path d="M60 96 C 40 84, 30 66, 38 52 C 52 60, 58 78, 60 96 Z" fill="#5f7a4e" transform="scale(${scale}) translate(${60 / scale - 60},${96 / scale - 96})"/>
+                </svg>`;
+            }
+            return `<svg viewBox="0 0 120 120">
+                <ellipse cx="60" cy="66" rx="${9 * scale}" ry="${15 * scale}" fill="#5f7a4e"/>
+                <ellipse cx="60" cy="62" rx="${6 * scale}" ry="${10 * scale}" fill="${palette.fill}"/>
+            </svg>`;
+        }
+
+        function buildObject() {
+            n++;
+            const kind = kinds[n % kinds.length];
+            const cname = colorNames[n % colorNames.length];
+            const palette = colors[cname];
+            const scale = (0.7 + (n % 4) * 0.12).toFixed(2);
+
+            const obj = { id: n, kind, color: cname, scale };
+
+            const el = document.createElement('div');
+            el.className = 'instance';
+            el.innerHTML = `
+                <div class="obj-svg">${buildSVG(kind, palette, parseFloat(scale))}</div>
+                <div class="obj-name">element_${String(n).padStart(2, '0')}</div>
+                <div class="obj-data">
+                    kind&nbsp;&nbsp;= <b>"${kind}"</b><br>
+                    color&nbsp;= <b>"${cname}"</b><br>
+                    scale = <b>${scale}</b>
+                </div>`;
+            shelf.appendChild(el);
+
+            logBuild(obj);
+        }
+
+        function logBuild(obj) {
+            objects.push(obj);
+            readout.innerHTML =
+                `blueprint: class BotanicalElement()\n` +
+                `objects built: ${objects.length}\n\n` +
+                `element_${String(obj.id).padStart(2, '0')} = BotanicalElement(\n` +
+                `    kind  = "${obj.kind}",\n` +
+                `    color = "${obj.color}",\n` +
+                `    scale = ${obj.scale},\n)` +
+                (objects.length > 1
+                    ? `\n\n<span class="ok">✓ same blueprint, ${objects.length} objects, ${objects.length} sets of numbers.</span>`
+                    : `\n\n<span class="ok">✓ one blueprint pressed onto its first object.</span>`);
+        }
+
+        document.getElementById('makeBtn').addEventListener('click', buildObject);
+
+        document.getElementById('shelfClear').addEventListener('click', () => {
+            shelf.innerHTML = '';
+            objects = []; n = 0;
+            readout.innerHTML = 'the shelf is empty.\n<span class="ok">✓ build an object from the blueprint.</span>';
+        });
+
+        buildObject();
+    </script>
+</body>
+</html>

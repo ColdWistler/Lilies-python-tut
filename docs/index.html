@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A first look at Python — a lily field guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        /* Index-specific: the title mount */
+        .titleblock { text-align: center; padding: 12px 0 8px; }
+
+        .titleblock .bloom { width: 190px; margin: 0 auto 10px; }
+
+        .titleblock h1 { font-size: 2.5rem; margin-bottom: 10px; }
+
+        .titleblock .sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.1875rem;
+            color: var(--slate);
+            max-width: 46ch;
+            margin: 0 auto;
+            line-height: 1.55;
+        }
+
+        /* The specimen index — a table of contents as a catalogue */
+        .index { margin: 34px 0 8px; }
+
+        .index a.entry {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            padding: 15px 6px;
+            border-bottom: 1px solid var(--rule);
+            text-decoration: none;
+            color: inherit;
+            transition: background 0.15s, padding-left 0.15s;
+        }
+
+        .index a.entry:first-of-type { border-top: 1px solid var(--rule); }
+
+        .index a.entry:hover {
+            background: var(--pulp);
+            padding-left: 14px;
+        }
+
+        .index a.entry:hover .entry-name { color: var(--crimson); }
+
+        .entry-no {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--sage);
+            min-width: 26px;
+        }
+
+        .entry-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--ink);
+            transition: color 0.15s;
+            min-width: 130px;
+        }
+
+        .entry-desc {
+            font-size: 0.8125rem;
+            color: var(--slate);
+            line-height: 1.5;
+            flex: 1;
+        }
+
+        .entry-go { color: var(--rule); font-size: 0.875rem; }
+
+        .index a.entry:hover .entry-go { color: var(--sage); }
+
+        @media (max-width: 540px) {
+            .titleblock h1 { font-size: 1.9rem; }
+            .index a.entry { flex-wrap: wrap; gap: 4px 12px; }
+            .entry-name { min-width: 0; font-size: 1.125rem; }
+            .entry-desc { flex-basis: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="vine"><div class="vine-fill" style="width: 0%"></div></div>
+
+    <main class="sheet">
+        <div class="titleblock">
+            <div class="bloom" id="titleBloom"></div>
+            <h1>A first look<br>at <span class="latin">Python</span></h1>
+            <p class="sub">
+                Seven small ideas, each pressed onto its own page, each with
+                something you can touch — taken from the code that draws a lily.
+            </p>
+        </div>
+
+        <div class="task">
+            <div class="task-label">Before you start</div>
+            <p>
+                Keep your project folder open beside this guide. You'll be asked to
+                find things in <code>Part_1_Python_Fundamentals.py</code> and
+                <code>generate_lily_animation.py</code> — never to write anything yet.
+            </p>
+        </div>
+
+        <nav class="index" aria-label="Guide contents">
+            <a class="entry" href="constants.html">
+                <span class="entry-no">i.</span>
+                <span class="entry-name">Constants</span>
+                <span class="entry-desc">The facts of the world: how wide the canvas is, how fast it plays.</span>
+                <span class="entry-go">→</span>
+            </a>
+            <a class="entry" href="variables.html">
+                <span class="entry-no">ii.</span>
+                <span class="entry-name">Variables</span>
+                <span class="entry-desc">Labelled jars. Pour something new in, and the program changes its behaviour.</span>
+                <span class="entry-go">→</span>
+            </a>
+            <a class="entry" href="strings.html">
+                <span class="entry-no">iii.</span>
+                <span class="entry-name">Strings</span>
+                <span class="entry-desc">Words, held inside quotation marks — the names and labels a program remembers.</span>
+                <span class="entry-go">→</span>
+            </a>
+            <a class="entry" href="lists.html">
+                <span class="entry-no">iv.</span>
+                <span class="entry-name">Lists</span>
+                <span class="entry-desc">Rows of things in square brackets: coordinates, colours, timings, specimens.</span>
+                <span class="entry-go">→</span>
+            </a>
+            <a class="entry" href="functions.html">
+                <span class="entry-no">v.</span>
+                <span class="entry-name">Functions</span>
+                <span class="entry-desc">Jobs with names. Call one, and something happens — every time the same way.</span>
+                <span class="entry-go">→</span>
+            </a>
+            <a class="entry" href="classes.html">
+                <span class="entry-no">vi.</span>
+                <span class="entry-name">Classes</span>
+                <span class="entry-desc">Blueprints. Describe a thing once; let the code build as many as it needs.</span>
+                <span class="entry-go">→</span>
+            </a>
+            <a class="entry" href="practice.html">
+                <span class="entry-no">vii.</span>
+                <span class="entry-name">Run it</span>
+                <span class="entry-desc">Field notes on everything above, and the word that makes it move.</span>
+                <span class="entry-go">→</span>
+            </a>
+            <a class="entry" href="complete.html">
+                <span class="entry-no">viii.</span>
+                <span class="entry-name">Finish</span>
+                <span class="entry-desc">Press the sheet, sign the label, and see where to wander next.</span>
+                <span class="entry-go">→</span>
+            </a>
+        </nav>
+
+        <div class="aside" style="text-align:center; border-left:none; padding-left:0; margin-top: 28px;">
+            Nine pages, read in order, and nothing to memorise —
+            every page gives your hands something to do.
+        </div>
+    </main>
+
+    <footer class="pagenav">
+        <span></span>
+        <a class="next" href="constants.html">Begin with constants →</a>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+        // Title bloom: the whorl opens once on arrival, like a bud catching light.
+        document.getElementById('titleBloom').innerHTML = lilySVG({
+            cx: 60, cy: 52, scale: 1.15, petals: 6, color: '#c2445e', tip: '#fbf8f1'
+        });
+        document.querySelectorAll('#titleBloom path[fill]').forEach((p, i) => {
+            p.style.transformOrigin = '60px 52px';
+            p.style.opacity = '0';
+            p.style.transition = 'opacity .8s ease, transform .9s cubic-bezier(.22,.61,.36,1)';
+            setTimeout(() => {
+                p.style.opacity = p.getAttribute('opacity') || '1';
+                p.style.transform = 'rotate(0deg)';
+            }, 150 + i * 90);
+        });
+    </script>
+</body>
+</html>

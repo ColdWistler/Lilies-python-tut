@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iii. Strings — a first look at Python</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        /* The museum label being composed */
+        .label-card {
+            background: #fffdf6;
+            border: 1px solid var(--rule);
+            border-radius: 4px;
+            max-width: 340px;
+            margin: 0 auto;
+            padding: 22px 24px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(43,38,32,.06);
+            min-height: 128px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .label-species {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+
+        .label-meta {
+            font-size: 0.75rem;
+            letter-spacing: 0.04em;
+            color: var(--slate);
+            text-transform: none;
+        }
+
+        .label-quotes {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6875rem;
+            color: var(--crimson);
+            margin-top: 10px;
+            word-break: break-all;
+        }
+
+        .word-groups { display: grid; gap: 14px; margin-top: 18px; }
+
+        .word-group .group-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 0.9375rem;
+            color: var(--slate);
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="vine"><div class="vine-fill" style="width: 37.5%"></div></div>
+
+    <header class="topnav">
+        <a class="home" href="index.html">✿ a first look at Python</a>
+        <span class="plate-no">plate iii of viii</span>
+    </header>
+
+    <main class="sheet">
+        <div class="plate">step three — strings</div>
+
+        <h1>Words, held in <span class="latin">quotes</span></h1>
+
+        <p>
+            Code isn't only numbers. When it needs to remember words — a species name,
+            a colour, the title of the film — it wraps them in quotation marks and
+            calls the result a <strong>string</strong>:
+        </p>
+
+        <div class="listing">species = <span class="str">"Lilium orientalis"</span>
+variant = <span class="str">'stargazer'</span></div>
+
+        <p>
+            Single or double quotes — the computer treats both the same. What matters is
+            that whatever sits <em>between</em> them is treated as words, never as
+            instructions. Quotes are the fence; words are the garden.
+        </p>
+
+        <div class="demo">
+            <h2 class="demo-title">The label <span class="try">try it</span></h2>
+            <p class="demo-hint">
+                Every botanic garden mounts a small label beside its specimen. Press words
+                onto this one — it updates, and the code below writes itself as you go.
+            </p>
+
+            <div class="label-card" id="labelCard">
+                <div class="label-species" id="labelSpecies">Lilium orientalis</div>
+                <div class="label-meta" id="labelMeta">— a specimen yet unnamed —</div>
+                <div class="label-quotes" id="labelCode">label = ""</div>
+            </div>
+
+            <div class="word-groups">
+                <div class="word-group">
+                    <div class="group-name">the species</div>
+                    <div class="controls-row">
+                        <button class="chip active" data-group="species" data-value="Lilium orientalis">Lilium orientalis</button>
+                        <button class="chip" data-group="species" data-value="Lilium longiflorum">Lilium longiflorum</button>
+                    </div>
+                </div>
+                <div class="word-group">
+                    <div class="group-name">the colour</div>
+                    <div class="controls-row">
+                        <button class="chip" data-group="variant" data-value="stargazer">stargazer</button>
+                        <button class="chip" data-group="variant" data-value="soft rose">soft rose</button>
+                        <button class="chip" data-group="variant" data-value="blush ivory">blush ivory</button>
+                    </div>
+                </div>
+                <div class="word-group">
+                    <div class="group-name">the number</div>
+                    <div class="controls-row">
+                        <button class="chip" data-group="no" data-value="Specimen No. 04">No. 04</button>
+                        <button class="chip" data-group="no" data-value="Specimen No. 11">No. 11</button>
+                        <button class="chip" data-group="no" data-value="Specimen No. 27">No. 27</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="readout" id="stringReadout"></div>
+        </div>
+
+        <p>
+            Watch the quote-painted line under the label. That is your composition as a
+            Python string — quotes and all. Nothing about the garden changed; only the
+            words inside the marks.
+        </p>
+
+        <div class="aside">
+            The animation mounts its own labels across the frame — "LILIUM ORIENTALIS",
+            "SPECIMEN NO. 04" — as strings passed to the drawing code.
+        </div>
+
+        <div class="task">
+            <div class="task-label">Your task</div>
+            <p>
+                In <code>Part_1_Python_Fundamentals.py</code>, find one word or phrase
+                inside quotes. If you want a real specimen, look inside
+                <code>generate_lily_animation.py</code> for the string
+                <code>"LILIUM ORIENTALIS"</code>.
+            </p>
+        </div>
+    </main>
+
+    <footer class="pagenav">
+        <a class="quiet" href="variables.html">← Variables</a>
+        <a class="next" href="lists.html">Next: lists →</a>
+    </footer>
+
+    <script>
+        /**
+         * The label demo: composing words, watching the string form.
+         */
+        const chosen = { species: "Lilium orientalis", variant: null, no: null };
+
+        const card = document.getElementById('labelCard');
+        const speciesEl = document.getElementById('labelSpecies');
+        const metaEl = document.getElementById('labelMeta');
+        const codeEl = document.getElementById('labelCode');
+        const readout = document.getElementById('stringReadout');
+
+        function render() {
+            speciesEl.textContent = chosen.species;
+
+            const parts = [];
+            if (chosen.variant) parts.push(chosen.variant);
+            if (chosen.no) parts.push(chosen.no);
+            metaEl.textContent = parts.length ? parts.join(' · ') : '— a specimen yet unnamed —';
+
+            const full = [chosen.species].concat(parts).join(' — ');
+            codeEl.textContent = `label = "${full}"`;
+
+            const stringCount = [chosen.species].concat(parts).length;
+            readout.innerHTML =
+                `strings chosen: ${stringCount}\n` +
+                `→ each word above lives between quotation marks in the code below.\n` +
+                (stringCount > 1
+                    ? `<span class="ok">✓ a label made of ${stringCount} strings, joined in one sentence.</span>`
+                    : `<span class="ok">✓ press a colour or number to add another string.</span>`);
+        }
+
+        document.querySelectorAll('.chip[data-group]').forEach(chip => {
+            chip.addEventListener('click', () => {
+                const group = chip.dataset.group;
+                document.querySelectorAll(`.chip[data-group="${group}"]`).forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                chosen[group] = chip.dataset.value;
+                render();
+            });
+        });
+
+        render();
+    </script>
+</body>
+</html>

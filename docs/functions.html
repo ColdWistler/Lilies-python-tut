@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>v. Functions — a first look at Python</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        /* The pegboard */
+        .pegboard {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .tool {
+            text-align: left;
+            background: var(--paper);
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: border-color .15s, transform .15s, box-shadow .15s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .tool:hover:not(:disabled) {
+            border-color: var(--sage);
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(43,38,32,.07);
+        }
+
+        .tool:disabled { opacity: .45; cursor: default; }
+
+        .tool .sig {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8125rem;
+            color: var(--sage);
+            font-weight: 500;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .tool .what {
+            font-size: 0.75rem;
+            color: var(--slate);
+            line-height: 1.4;
+            display: block;
+        }
+
+        /* The scene the tools act on */
+        .scene {
+            background:
+                linear-gradient(180deg, #fffdf6 0%, var(--pulp) 100%);
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            position: relative;
+        }
+
+        .scene svg { max-width: 200px; }
+
+        /* The log */
+        .log {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            line-height: 1.8;
+            background: var(--pulp);
+            border: 1px dashed var(--rule);
+            border-radius: 4px;
+            padding: 12px 14px;
+            margin-top: 14px;
+            max-height: 130px;
+            overflow-y: auto;
+            color: var(--body-ink);
+        }
+
+        .log .l-sage { color: var(--sage); }
+        .log .l-dim { color: #9a8f7c; font-style: italic; }
+        .log .l-crimson { color: var(--crimson); }
+
+        @media (max-width: 460px) { .pegboard { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div class="vine"><div class="vine-fill" style="width: 62.5%"></div></div>
+
+    <header class="topnav">
+        <a class="home" href="index.html">✿ a first look at Python</a>
+        <span class="plate-no">plate v of viii</span>
+    </header>
+
+    <main class="sheet">
+        <div class="plate">step five — functions</div>
+
+        <h1>Jobs with <span class="latin">names</span></h1>
+
+        <p>
+            A <strong>function</strong> is a task with a name. You write the task once,
+            then call it by name whenever you need it — like a tool hung on a peg
+            rather than a new one bought each time:
+        </p>
+
+        <div class="listing"><span class="kw">def</span> smoothstep(edge0, edge1, x):
+    <span class="cmt"># … careful arithmetic …</span>
+    <span class="kw">return</span> t</div>
+
+        <p>
+            The word <code>def</code> announces one: <em>"here begins a function."</em>
+            The name after it is what you type to set it working, and what comes back
+            after <code>return</code> is its answer.
+        </p>
+
+        <div class="demo">
+            <h2 class="demo-title">The pegboard <span class="try">try it</span></h2>
+            <p class="demo-hint">
+                Four tools from the workshop. Call them in any order — each one does its
+                job, hands something back, and can be called again tomorrow.
+            </p>
+
+            <div class="scene" id="scene"></div>
+
+            <div class="pegboard" style="margin-top:14px;">
+                <button class="tool" id="tPetal">
+                    <span class="sig">draw_petal(k)</span>
+                    <span class="what">hangs one petal on the whorl; the argument says which seat it takes</span>
+                </button>
+                <button class="tool" id="tStem">
+                    <span class="sig">grow_stem()</span>
+                    <span class="what">lengthens the stem below the flower — no argument, one job</span>
+                </button>
+                <button class="tool" id="tLight">
+                    <span class="sig">add_light()</span>
+                    <span class="what">lets the studio light in; the petals take on their sheen</span>
+                </button>
+                <button class="tool" id="tBud">
+                    <span class="sig">place_bud()</span>
+                    <span class="what">pins a bud beside the bloom — the bouquet begins</span>
+                </button>
+            </div>
+
+            <div class="controls-row" style="margin-top:12px;">
+                <button class="chip" id="tReset">reset the scene</button>
+            </div>
+
+            <div class="log" id="log"><span class="l-dim">the workshop is quiet. call a tool.</span></div>
+        </div>
+
+        <p>
+            Read the log like a story: every line is a function being <em>called</em>,
+            each doing the same work each time it's named. The animation's file is
+            hundreds of these — one to bend a stem, one to shade a petal — called in
+            order until a garden stands up.
+        </p>
+
+        <div class="aside">
+            Notice <code>draw_petal(k)</code> takes an argument — the same tool, given
+            a different number, hangs the petal in a different seat. One tool, six petals.
+        </div>
+
+        <div class="task">
+            <div class="task-label">Your task</div>
+            <p>
+                In <code>generate_lily_animation.py</code>, count three lines beginning
+                with <code>def</code>. Bonus: find <code>def smoothstep</code> — the tool
+                every gentle movement in the animation leans on.
+            </p>
+        </div>
+    </main>
+
+    <footer class="pagenav">
+        <a class="quiet" href="lists.html">← Lists</a>
+        <a class="next" href="classes.html">Next: classes →</a>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+        /**
+         * The pegboard: four named tools, one scene they act on.
+         */
+        const scene = document.getElementById('scene');
+        const log = document.getElementById('log');
+
+        const state = { petals: 0, stem: 0, lit: false, buds: 0 };
+        let logLines = [];
+
+        function sceneSVG() {
+            const glow = state.lit ? 0.28 : 0;
+            const petalOpacity = state.lit ? 1 : 0.72;
+
+            let buds = '';
+            for (let i = 0; i < state.buds; i++) {
+                const bx = 16 + i * 26, by = 96;
+                buds += `<g>
+                    <ellipse cx="${bx}" cy="${by}" rx="6" ry="9" fill="#5f7a4e" opacity=".9"/>
+                    <ellipse cx="${bx}" cy="${by - 3}" rx="4" ry="6" fill="#c2445e" opacity=".7"/>
+                    <path d="M ${bx} ${by + 9} L ${bx} ${by + 20}" stroke="#6d7f52" stroke-width="1.6"/>
+                </g>`;
+            }
+
+            const stem = state.stem > 0
+                ? `<path d="M 60 96 C 58 ${110 + state.stem * 18}, 62 ${128 + state.stem * 18}, 60 ${150 + state.stem * 16}"
+                       stroke="#6d7f52" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+                : '';
+
+            let petals = '';
+            for (let i = 0; i < state.petals; i++) {
+                const angle = (360 / 6) * i;
+                const inner = i >= 3;
+                petals += `<g transform="rotate(${angle} 60 46)">
+                    <path d="${petalPath(inner ? 8 : 12, inner ? 20 : 26)}"
+                          transform="translate(60 46)"
+                          fill="${inner ? '#fbf8f1' : '#c2445e'}"
+                          stroke="#a8324f" stroke-opacity=".25" stroke-width=".6"
+                          opacity="${petalOpacity}"/>
+                </g>`;
+            }
+
+            return `<svg viewBox="0 0 120 150" role="img" aria-label="the lily being built">
+                <circle cx="60" cy="46" r="34" fill="#f8e7c8" opacity="${glow}"/>
+                ${buds}${stem}
+                <circle cx="60" cy="46" r="3.2" fill="#5f7a4e"/>
+                ${petals}
+            </svg>`;
+        }
+
+        function logLine(cls, text) {
+            logLines.push(`<div class="${cls}">${text}</div>`);
+            if (logLines.length > 40) logLines.shift();
+            log.innerHTML = logLines.join('');
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function render() { scene.innerHTML = sceneSVG(); }
+
+        function resetLog() { logLines = []; log.innerHTML = '<span class="l-dim">the workshop is quiet. call a tool.</span>'; }
+
+        document.getElementById('tPetal').addEventListener('click', () => {
+            if (state.petals >= 6) { logLine('l-dim', 'the whorl is full — six tepals, all hung.'); return; }
+            state.petals++;
+            const result = `petal #${state.petals} hung at seat ${state.petals - 1}`;
+            logLine('l-sage', `→ draw_petal(${state.petals - 1})  <span class="l-crimson">returned</span>  ${result}`);
+            render();
+        });
+
+        document.getElementById('tStem').addEventListener('click', () => {
+            if (state.stem >= 2) { logLine('l-dim', 'the stem is as long as it can grow here.'); return; }
+            state.stem++;
+            logLine('l-sage', `→ grow_stem()  <span class="l-crimson">returned</span>  a stem ${state.stem} segment(s) longer`);
+            render();
+        });
+
+        document.getElementById('tLight').addEventListener('click', () => {
+            state.lit = !state.lit;
+            logLine('l-sage', `→ add_light()  <span class="l-crimson">returned</span>  studio light ${state.lit ? 'on' : 'off'} — petals answer`);
+            render();
+        });
+
+        document.getElementById('tBud').addEventListener('click', () => {
+            if (state.buds >= 3) { logLine('l-dim', 'three buds is plenty on this sheet.'); return; }
+            state.buds++;
+            logLine('l-sage', `→ place_bud()  <span class="l-crimson">returned</span>  bud #${state.buds} pinned beside the bloom`);
+            render();
+        });
+
+        document.getElementById('tReset').addEventListener('click', () => {
+            state.petals = 0; state.stem = 0; state.lit = false; state.buds = 0;
+            render(); resetLog();
+        });
+
+        render();
+    </script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+/* ─────────────────────────────────────────────────────────────
+   A herbarium of Python — shared design tokens & components
+   Pressed paper, printer's ink, one flower's crimson.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+    --paper: #faf6ec;        /* pressed sheet */
+    --paper-deep: #f2ead7;   /* shaded margin of the sheet */
+    --pulp: #f5efe0;         /* mounted label stock */
+    --rule: #ded2b8;         /* hairline rules */
+    --ink: #2b2620;          /* printer's ink */
+    --body-ink: #453f38;     /* slightly softer body */
+    --slate: #6f675a;        /* secondary ink */
+    --sage: #5f7a4e;         /* stem green — progress, growth */
+    --crimson: #a8324f;      /* stargazer heart — the accent */
+    --crimson-deep: #8c2942;
+    --gold: #a4762b;         /* pollen, sparingly */
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    margin: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+}
+
+/* The vine — progress along the top margin */
+.vine {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--paper-deep);
+    z-index: 100;
+}
+
+.vine-fill {
+    height: 100%;
+    background: var(--sage);
+    transition: width 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Top navigation bar */
+.topnav {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px 0;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.topnav a.home {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.0625rem;
+    color: var(--sage);
+    text-decoration: none;
+}
+
+.topnav a.home:hover { color: var(--crimson); }
+
+.topnav .plate-no {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.9375rem;
+    color: var(--slate);
+    white-space: nowrap;
+}
+
+/* The sheet */
+.sheet {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 36px 24px 24px;
+}
+
+/* Section label in the margin */
+.plate {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.9375rem;
+    color: var(--slate);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.plate::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+}
+
+/* Headings — specimen labels */
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0 0 18px 0;
+}
+
+h1 .latin { font-style: italic; font-weight: 400; color: var(--sage); }
+
+h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.375rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 28px 0 10px 0;
+}
+
+p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--body-ink);
+    margin: 0 0 16px 0;
+}
+
+p:last-child { margin-bottom: 0; }
+strong { color: var(--ink); font-weight: 600; }
+em { font-style: italic; }
+
+a { color: var(--sage); }
+
+/* Inline code — pressed ink pill */
+code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8125em;
+    background: var(--pulp);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    padding: 1px 5px;
+    color: var(--crimson-deep);
+    white-space: nowrap;
+}
+
+/* Code listings — printed plates */
+.listing {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.875rem;
+    line-height: 1.75;
+    background: var(--pulp);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 18px 0;
+    overflow-x: auto;
+    white-space: pre;
+    color: var(--ink);
+}
+
+.listing .kw  { color: var(--sage); font-weight: 500; }
+.listing .str { color: var(--crimson); }
+.listing .cmt { color: #9a8f7c; font-style: italic; }
+.listing .num { color: #7a5a2e; }
+
+/* The task — the margin note to act on */
+.task {
+    background: var(--paper-deep);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--crimson);
+    border-radius: 4px;
+    padding: 18px 22px;
+    margin: 24px 0;
+}
+
+.task-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.0625rem;
+    color: var(--crimson);
+    margin-bottom: 6px;
+}
+
+.task p { font-size: 0.9375rem; line-height: 1.65; margin: 0; color: #4a443c; }
+
+/* The aside — why it matters */
+.aside {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--slate);
+    margin: 18px 0;
+    padding-left: 18px;
+    border-left: 2px solid var(--rule);
+}
+
+/* ── Demos — the interactive mounts ───────────────────────── */
+
+.demo {
+    background: #fffdf6;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 22px;
+    margin: 24px 0;
+    box-shadow: 0 1px 0 rgba(43, 38, 32, 0.04);
+}
+
+.demo-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.demo-title .try {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage);
+    border: 1px solid var(--sage);
+    border-radius: 20px;
+    padding: 2px 8px;
+}
+
+.demo-hint {
+    font-size: 0.8125rem;
+    color: var(--slate);
+    margin: 0 0 16px 0;
+}
+
+/* Demo controls */
+.controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 14px 0;
+}
+
+.controls-row label {
+    font-size: 0.8125rem;
+    color: var(--slate);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+input[type="number"], select {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8125rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 6px 8px;
+}
+
+select { cursor: pointer; font-family: 'Inter', sans-serif; }
+
+input[type="range"] { accent-color: var(--sage); cursor: pointer; }
+
+/* Small buttons inside demos */
+.chip {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    background: var(--paper);
+    color: var(--body-ink);
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.chip:hover { border-color: var(--sage); color: var(--sage); }
+
+.chip.active {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: var(--paper);
+}
+
+.chip.crimson:hover { border-color: var(--crimson); color: var(--crimson); }
+.chip.crimson.active { background: var(--crimson); border-color: var(--crimson); color: var(--paper); }
+
+.run-btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background: var(--crimson);
+    color: var(--paper);
+    border: none;
+    border-radius: 5px;
+    padding: 9px 18px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.run-btn:hover { background: var(--crimson-deep); }
+
+.run-btn:disabled { opacity: 0.45; cursor: default; }
+
+/* Readouts */
+.readout {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8125rem;
+    background: var(--pulp);
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    padding: 10px 14px;
+    color: var(--body-ink);
+    margin-top: 14px;
+    white-space: pre-wrap;
+}
+
+.readout .ok { color: var(--sage); }
+
+/* Page nav footer */
+.pagenav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 680px;
+    margin: 8px auto 0;
+    padding: 24px 24px 64px;
+}
+
+.pagenav a {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: 5px;
+    transition: all 0.15s;
+}
+
+.pagenav a.quiet {
+    color: var(--slate);
+    border: 1px solid var(--rule);
+}
+
+.pagenav a.quiet:hover { color: var(--sage); border-color: var(--sage); }
+
+.pagenav a.next {
+    background: var(--crimson);
+    color: var(--paper);
+}
+
+.pagenav a.next:hover { background: var(--crimson-deep); }
+
+/* Focus */
+.chip:focus-visible, .run-btn:focus-visible, input:focus-visible, select:focus-visible,
+.pagenav a:focus-visible, .topnav a:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 2px;
+}
+
+/* Lists inside content */
+ul, ol { margin: 14px 0; padding-left: 22px; }
+li { font-size: 0.9375rem; line-height: 1.8; color: var(--body-ink); }
+li::marker { color: var(--sage); }
+
+/* Mobile */
+@media (max-width: 540px) {
+    h1 { font-size: 1.625rem; }
+    .sheet { padding: 28px 18px 18px; }
+    .topnav { padding: 16px 18px 0; }
+    .pagenav { padding: 20px 18px 48px; }
+    .pagenav a { flex: 1; text-align: center; }
+    .demo { padding: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+    html { scroll-behavior: auto; }
+}

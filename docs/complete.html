@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>viii. Finish — a first look at Python</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        .cert {
+            text-align: center;
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            padding: 52px 28px 40px;
+            background: linear-gradient(180deg, var(--paper) 0%, var(--pulp) 100%);
+            position: relative;
+            margin-top: 8px;
+        }
+
+        .cert .seal { font-size: 2.5rem; line-height: 1; display: block; margin-bottom: 22px; }
+
+        .cert h1 { color: var(--crimson); font-size: 2.125rem; margin-bottom: 14px; }
+        .cert h1 .latin { color: var(--sage); }
+
+        .cert p {
+            font-size: 0.9375rem;
+            max-width: 44ch;
+            margin: 0 auto 14px;
+        }
+
+        .cert ol {
+            text-align: left;
+            display: inline-block;
+            margin: 6px auto 20px;
+        }
+
+        .cert ol li { font-size: 0.9375rem; }
+
+        /* Signature line */
+        .sign {
+            margin-top: 26px;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--slate);
+        }
+
+        .sign .line {
+            display: inline-block;
+            width: 180px;
+            border-bottom: 1px solid var(--rule);
+            margin: 0 8px;
+            height: 1.1em;
+            vertical-align: bottom;
+        }
+
+        .corner {
+            position: absolute;
+            width: 16px; height: 16px;
+            border-color: var(--rule);
+            border-style: solid;
+        }
+
+        .corner.tl { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
+        .corner.tr { top: 10px; right: 10px; border-width: 1px 1px 0 0; }
+        .corner.bl { bottom: 10px; left: 10px; border-width: 0 0 1px 1px; }
+        .corner.br { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+
+        .lily-strip { display: flex; justify-content: center; gap: 18px; margin: 26px 0 4px; flex-wrap: wrap; }
+        .lily-strip .item { width: 64px; opacity: .95; }
+    </style>
+</head>
+<body>
+
+    <div class="vine"><div class="vine-fill" style="width: 100%"></div></div>
+
+    <header class="topnav">
+        <a class="home" href="index.html">✿ a first look at Python</a>
+        <span class="plate-no">plate viii of viii</span>
+    </header>
+
+    <main class="sheet">
+        <div class="plate">the last page</div>
+
+        <div class="cert">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+
+            <span class="seal">❧</span>
+
+            <h1>Specimen <span class="latin">collected</span></h1>
+
+            <p>
+                Eight pages ago you couldn't read this file. Now you can name every part
+                of it: its constants and variables, its strings, its lists, the functions
+                hanging on pegs and the blueprint that made the objects on the stem.
+            </p>
+
+            <p><strong>Where to wander next</strong></p>
+
+            <ol>
+                <li>Open the other <code>Part_*.py</code> files — the same vocabulary, deeper water.</li>
+                <li>Run the whole animation: <code>generate_lily_animation.py</code>.</li>
+                <li>Change one number — <code>WIDTH</code>, a colour list, a <code>scale</code> — and run it again.</li>
+                <li>Explain one thing from this guide to someone else. Nothing cements knowledge like teaching it.</li>
+            </ol>
+
+            <div class="lily-strip" id="lilyStrip"></div>
+
+            <div class="sign">
+                collected by<span class="line"></span>
+                on<span class="line"></span>
+            </div>
+        </div>
+
+        <div class="aside" style="text-align:center; border-left:none; padding-left:0; margin-top: 26px;">
+            Every gardener once couldn't tell a stem from a leaf.
+            You can now — and a garden is only many stems and leaves, arranged with care.
+        </div>
+    </main>
+
+    <footer class="pagenav">
+        <a class="quiet" href="practice.html">← Field notes</a>
+        <a class="next" href="index.html">Back to the map</a>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+        // Three lilies, one of each variety the script knows.
+        const strip = document.getElementById('lilyStrip');
+        const varieties = [
+            { color: '#c2445e', tip: '#fbf8f1' },   // stargazer
+            { color: '#d4738f', tip: '#f9ebef' },   // soft rose
+            { color: '#dc9bb0', tip: '#fbf8f1' }    // blush ivory
+        ];
+        varieties.forEach(v => {
+            const d = document.createElement('div');
+            d.className = 'item';
+            d.innerHTML = lilySVG({ cx: 60, cy: 46, scale: 0.9, petals: 6, ...v });
+            strip.appendChild(d);
+        });
+    </script>
+</body>
+</html>

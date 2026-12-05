@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vii. Run it — a first look at Python</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shared.css">
+    <style>
+        /* Field-notes grid */
+        .notes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .note-card {
+            border: 1px solid var(--rule);
+            border-radius: 6px;
+            padding: 14px 16px;
+            background: #fffdf6;
+        }
+
+        .note-card .term {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1875rem;
+            font-weight: 600;
+            color: var(--crimson);
+            margin-bottom: 2px;
+        }
+
+        .note-card .mark {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--sage);
+            margin-bottom: 6px;
+        }
+
+        .note-card .def {
+            font-size: 0.8125rem;
+            line-height: 1.5;
+            color: var(--body-ink);
+        }
+
+        /* Terminal */
+        .terminal {
+            background: #2b2620;
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin: 18px 0;
+            color: #e8e2d4;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            line-height: 1.8;
+        }
+
+        .terminal .prompt { color: #8fa87c; }
+        .terminal .cmd { color: #f2ead7; }
+        .terminal .out { color: #9a8f7c; }
+        .terminal .ok { color: #a8d08d; }
+
+        .copy-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .copy-btn {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: transparent;
+            color: #d8cfb8;
+            border: 1px solid #6f675a;
+            border-radius: 4px;
+            padding: 5px 12px;
+            cursor: pointer;
+            transition: all .15s;
+        }
+
+        .copy-btn:hover { color: #2b2620; background: #d8cfb8; }
+
+        @media (max-width: 480px) { .notes { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div class="vine"><div class="vine-fill" style="width: 87.5%"></div></div>
+
+    <header class="topnav">
+        <a class="home" href="index.html">✿ a first look at Python</a>
+        <span class="plate-no">plate vii of viii</span>
+    </header>
+
+    <main class="sheet">
+        <div class="plate">step seven — everything, in one page</div>
+
+        <h1>Field <span class="latin">notes</span></h1>
+
+        <p>
+            Seven pages behind you. Here is the whole vocabulary on one sheet — the
+            alphabet of every Python file you'll ever open, including this one:
+        </p>
+
+        <div class="notes">
+            <div class="note-card">
+                <div class="term">Constant</div>
+                <div class="mark">WIDTH = 1080</div>
+                <div class="def">A fact declared once, in capitals, never contradicted.</div>
+            </div>
+            <div class="note-card">
+                <div class="term">Variable</div>
+                <div class="mark">fps = 30</div>
+                <div class="def">A labelled jar. New contents, new behaviour.</div>
+            </div>
+            <div class="note-card">
+                <div class="term">String</div>
+                <div class="mark">"stargazer"</div>
+                <div class="def">Words between quotes, treated as words.</div>
+            </div>
+            <div class="note-card">
+                <div class="term">List</div>
+                <div class="mark">[0.66, 0.20, 0.31]</div>
+                <div class="def">Values travelling together in brackets.</div>
+            </div>
+            <div class="note-card">
+                <div class="term">Function</div>
+                <div class="mark">def smoothstep(...)</div>
+                <div class="def">A named job, callable again and again.</div>
+            </div>
+            <div class="note-card">
+                <div class="term">Class</div>
+                <div class="mark">class BotanicalElement</div>
+                <div class="def">A blueprint that makes objects.</div>
+            </div>
+        </div>
+
+        <h2>The word that makes it move</h2>
+
+        <p>
+            Up to now you've <em>read</em> code. A program only comes alive when you
+            <strong>run</strong> it. You don't need to know how — one line in the
+            terminal is enough. Open a terminal in your project folder, paste this,
+            and press Enter:
+        </p>
+
+        <div class="terminal">
+            <div class="copy-line">
+                <span><span class="prompt">$</span> <span class="cmd">python3 Part_1_Python_Fundamentals.py</span></span>
+                <button class="copy-btn" id="copyBtn">copy</button>
+            </div>
+            <div class="out"># messages will appear — that is your file, running.</div>
+            <div class="out"># it reads the constants, fills the variables, and</div>
+            <div class="out"># answers with everything it was asked to print.</div>
+        </div>
+
+        <p>
+            If you see the configuration print itself to the screen — resolution, frame
+            rate, the colour theme you were shown on page one — then the code did
+            exactly what you now know it will: it followed the constants and the
+            variables you learned to read.
+        </p>
+
+        <div class="task">
+            <div class="task-label">Your task</div>
+            <p>
+                Run the line above. Then, if you're brave, change one number in the
+                file — make <code>WIDTH</code> 800 instead — run it again, and watch
+                the answer change with it. That is programming.
+            </p>
+        </div>
+
+        <div class="aside">
+            When you're ready for the real thing: the same command with
+            <code>generate_lily_animation.py</code> renders the entire 13-second
+            bouquet, frame by frame, into a film.
+        </div>
+    </main>
+
+    <footer class="pagenav">
+        <a class="quiet" href="classes.html">← Classes</a>
+        <a class="next" href="complete.html">Finish →</a>
+    </footer>
+
+    <script src="shared.js"></script>
+    <script>
+        document.getElementById('copyBtn').addEventListener('click', function () {
+            copyText('python3 Part_1_Python_Fundamentals.py', this);
+        });
+    </script>
+</body>
+</html>
